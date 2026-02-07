@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Nayeon ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #ffd1e8);
+      color: #2c2c2c;
+      overflow-x: hidden;
+    }
+    
+
+    nav {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.9);
+      border-radius: 50px;
+      display: flex;
+      gap: 10px;
+      padding: 10px 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    nav button {
+      border: none;
+      background: none;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    nav button.active {
+      background: #ee9ca7;
+      color: white;
+    }
+    section {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+    }
+    section.active { display: flex; }
+    .card {
+      max-width: 800px;
+      background: rgba(255,255,255,0.88);
+      border-radius: 25px;
+      padding: 50px 40px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+      text-align: center;
+      position: relative;
+    }
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff9bb8;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+    h3 { font-size: 2rem; margin-bottom: 20px; }
+    p { line-height: 1.8; }
+    .heart {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .photo {
+      height: 200px;
+      border-radius: 15px;
+      background: #f2f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+    }
+    .korean {
+      margin-top: 20px;
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+<body>
+  
+
+  <!-- PAGE 1 -->
+  <section class="active" id="home">
+    <div class="card">
+      <div class="heart">❤️</div>
+      <h1>Happy Valentine’s Day</h1>
+      <p>For <strong>Nayeon</strong>, Even with the distance, you make my world softer, brighter, and better.</p>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="letter">
+    <div class="card">
+      <h3>A letter for you</h3>
+      <p>
+        Since you came into my life, everything feels warmer and more real.
+        Your smile is my safe place, and every moment with you becomes something
+        I want to keep forever.
+      </p>
+      <p>
+        Thank you for being you, for caring about me, for laughing with me,
+        and for existing exactly the way you do.
+      </p>
+      <p class="korean">사랑해 ❤️</p>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section id="memories">
+    <div class="card">
+      <h3>Our memories (so far)</h3>
+      <p>
+        We may not have many photos together yet,
+        but what we have is something just as special:
+        late nights, long messages, video calls,
+        and the feeling that this is real — even from far away.
+      </p>
+      <p>
+        And this is only the beginning.
+        In <strong>August</strong>, distance turns into moments,
+        and moments turn into memories — together, in Korea ✈️
+      </p>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section id="promise">
+    <div class="card">
+      <h3>A promise</h3>
+      <p>
+        I promise to be patient with the distance,
+        strong with the waiting,
+        and always honest with my feelings for you.
+      </p>
+      <p>
+        I promise that when August comes,
+        I won’t just visit Korea —
+        I’ll finally be where my heart already is.
+      </p>
+      <p class="korean">곧 만나요, 나의 사랑 💗</p>
+  </section>
+
+  <nav>
+    <button class="active" onclick="showSection('home', this)">🏠 Home</button>
+    <button onclick="showSection('letter', this)">💌 Letter</button>
+    <button onclick="showSection('memories', this)">🐱 Distance</button>
+    <button onclick="showSection('promise', this)">🎀 Promise</button>
+  </nav>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
